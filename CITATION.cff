@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Use this citation for the original November 2023 Self-Operating Computer Framework. For later versions, also identify the release or commit you used."
+type: software
+title: "Self-Operating Computer Framework"
+authors:
+  - given-names: Josh
+    family-names: Bickett
+    affiliation: OthersideAI
+  - given-names: Matt
+    family-names: Shumer
+    affiliation: OthersideAI
+version: "1.0.0"
+date-released: "2023-11-27"
+commit: 8547d190c2ba68635b3dace85ffe651e0b621cde
+repository-code: "https://github.com/OthersideAI/self-operating-computer"
+url: "https://github.com/OthersideAI/self-operating-computer/releases/tag/archive-2023-11"
+license: MIT
+abstract: >-
+  The original macOS computer-use agent used GPT-4 Vision to interpret screenshots
+  and choose mouse and keyboard actions in pursuit of a user-specified goal.
+keywords:
+  - computer use
+  - AI agents
+  - multimodal models
+  - desktop automation
