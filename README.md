@@ -27,6 +27,18 @@
 https://github.com/OthersideAI/self-operating-computer/assets/42594239/9e8abc96-c76a-46fb-9b13-03678b3c67e0
 
 
+## Origins
+
+Josh Bickett designed and built the Self-Operating Computer Framework at OthersideAI in November 2023. The original macOS agent sent GPT-4 Vision a screenshot, acted on the model's response, then took another screenshot to decide what to do next. Matt Shumer [suggested overlaying a grid](https://www.joshbickett.com/blog/self-operating-computer-framework) to help the model locate click targets.
+
+- **November 6, 2023** — Bickett added [coordinate-based clicking](https://github.com/OthersideAI/self-operating-computer/commit/318fd28292bc93068d5129bcff8bdcd9e0ef21e8) by converting screen percentages to pixels.
+- **November 10** — The [tool execution loop](https://github.com/OthersideAI/self-operating-computer/commit/e78cda37c96077dd97bbf1838eaf8046f167307d) passed each result back to the model.
+- **November 17** — The [vision-based agent loop](https://github.com/OthersideAI/self-operating-computer/blob/dfedf2808c05e1f4725a6fa61183e71be242827f/operate/main.py#L224-L255) let the model choose when to search, type, click or finish.
+- **November 27** — Bickett [announced the open-source project](https://x.com/josh_bickett/status/1729163560713060546). The [launch archive](https://github.com/OthersideAI/self-operating-computer/releases/tag/archive-2023-11) preserves the original code and README.
+- **November 28** — [VentureBeat interviewed Bickett and Shumer](https://venturebeat.com/ai/the-self-operating-computer-emerges) about the framework.
+
+Early contributors included Ron Nachum, who added [Windows support](https://github.com/OthersideAI/self-operating-computer/commit/705901e21de36f159e56bfbb0be61f9b4ecece4e), and Michael Hogue, who added [Linux support](https://github.com/OthersideAI/self-operating-computer/commit/828e2c574a7b91917f4719b79e76441970f49339).
+
 ## Run `Self-Operating Computer`
 
 1. **Install the project**
