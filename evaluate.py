@@ -85,9 +85,10 @@ def parse_eval_content(content):
         exit(1)
 
 
-def evaluate_final_screenshot(guideline):
+def evaluate_final_screenshot(guideline, screenshot_path=SCREENSHOT_PATH):
     """Load the final screenshot and return True or False if it meets the given guideline."""
-    with open(SCREENSHOT_PATH, "rb") as img_file:
+    media_type = "image/jpeg" if screenshot_path.endswith(".jpeg") else "image/png"
+    with open(screenshot_path, "rb") as img_file:
         img_base64 = base64.b64encode(img_file.read()).decode("utf-8")
 
         eval_message = [
@@ -97,7 +98,7 @@ def evaluate_final_screenshot(guideline):
                     {"type": "text", "text": format_evaluation_prompt(guideline)},
                     {
                         "type": "image_url",
-                        "image_url": {"url": f"data:image/jpeg;base64,{img_base64}"},
+                        "image_url": {"url": f"data:{media_type};base64,{img_base64}"},
                     },
                 ],
             }
@@ -116,16 +117,39 @@ def evaluate_final_screenshot(guideline):
         return parse_eval_content(eval_content)
 
 
+def screenshot_stamp(path):
+    try:
+        info = os.stat(path)
+    except OSError:
+        return None
+    if not info.st_size:
+        return None
+    return info.st_ino, info.st_size, info.st_mtime_ns
+
+
 def run_test_case(objective, guideline, model):
     """Returns True if the result of the test with the given prompt meets the given guideline for the given model."""
+    screenshot_path = (
+        os.path.join("screenshots", "screenshot.jpeg")
+        if model == "qwen-vl"
+        else SCREENSHOT_PATH
+    )
+    before = screenshot_stamp(screenshot_path)
     # Run `operate` with the model to evaluate and the test case prompt
-    subprocess.run(
+    process = subprocess.run(
         ["operate", "-m", model, "--prompt", f'"{objective}"'],
         stdout=subprocess.DEVNULL,
     )
+    if process.returncode != 0:
+        print(f"[Error] operate exited with status {process.returncode}")
+        return False
 
     try:
-        result = evaluate_final_screenshot(guideline)
+        after = screenshot_stamp(screenshot_path)
+        if after is None or after == before:
+            print(f"[Error] No new screenshot at {screenshot_path} for this test case")
+            return False
+        result = evaluate_final_screenshot(guideline, screenshot_path)
     except OSError:
         print("[Error] Couldn't open the screenshot for evaluation")
         return False
